@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crafted Business Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #FAF6F0;
+    color: #2C2825;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .page { max-width: 720px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  /* Hero */
+  .hero {
+    background: #2C2825;
+    border-radius: 20px;
+    padding: 48px 44px;
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '✦';
+    position: absolute;
+    right: 32px;
+    top: 32px;
+    font-size: 80px;
+    color: rgba(201,123,132,0.15);
+    line-height: 1;
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: #C97B84;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    line-height: 1.2;
+    color: #FAF6F0;
+    margin-bottom: 16px;
+    max-width: 480px;
+  }
+  .hero-sub {
+    font-size: 15px;
+    color: #9A8E84;
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 28px;
+  }
+  .hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+  .pill {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 30px;
+    padding: 6px 14px;
+    font-size: 12.5px;
+    color: #C8BFB8;
+  }
+  .pill-accent {
+    background: rgba(201,123,132,0.15);
+    border-color: rgba(201,123,132,0.3);
+    color: #C97B84;
+  }
+  .cta-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: #C97B84;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 28px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: opacity .15s;
+  }
+  .btn-primary:hover { opacity: .88; }
+  .cta-note { font-size: 13px; color: #6B6057; }
+
+  /* Screenshot placeholder */
+  .screenshot {
+    background: #EDE6DF;
+    border-radius: 16px;
+    height: 340px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 32px;
+    border: 2px dashed #D4C9BF;
+    color: #9A8E84;
+    font-size: 13.5px;
+  }
+  .screenshot-icon { font-size: 32px; }
+
+  /* Section label */
+  .section-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #C97B84;
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    margin-bottom: 10px;
+  }
+  .section-sub {
+    font-size: 14.5px;
+    color: #5C524A;
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+
+  /* Feature grid */
+  .features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 40px;
+  }
+  @media (max-width: 520px) { .features { grid-template-columns: 1fr; } }
+
+  .feature-card {
+    background: white;
+    border: 1.5px solid #E8DDD4;
+    border-radius: 16px;
+    padding: 22px 22px 20px;
+    transition: border-color .15s;
+  }
+  .feature-card:hover { border-color: #C97B84; }
+  .feature-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+  .feature-card h3 {
+    font-size: 14.5px;
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+  .feature-card p {
+    font-size: 13px;
+    color: #5C524A;
+    line-height: 1.55;
+  }
+
+  /* Screenshot pair */
+  .screenshot-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 40px;
+  }
+  .screenshot-sm {
+    background: #EDE6DF;
+    border-radius: 14px;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 6px;
+    border: 2px dashed #D4C9BF;
+    color: #9A8E84;
+    font-size: 12px;
+  }
+
+  /* How it works */
+  .how-it-works {
+    background: white;
+    border: 1.5px solid #E8DDD4;
+    border-radius: 20px;
+    padding: 32px 36px;
+    margin-bottom: 40px;
+  }
+  .steps { display: flex; flex-direction: column; gap: 20px; margin-top: 20px; }
+  .step { display: flex; gap: 16px; align-items: flex-start; }
+  .step-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #C97B84;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .step-title { font-weight: 600; font-size: 14.5px; margin-bottom: 2px; }
+  .step-desc { font-size: 13.5px; color: #5C524A; line-height: 1.55; }
+  .step-desc a { color: #C97B84; text-decoration: none; }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: #E8DDD4;
+    margin: 40px 0;
+  }
+
+  /* FAQ */
+  .faq { display: flex; flex-direction: column; gap: 20px; margin-bottom: 40px; }
+  .faq-item { border-bottom: 1px solid #E8DDD4; padding-bottom: 18px; }
+  .faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .faq-q { font-weight: 600; font-size: 14.5px; margin-bottom: 5px; }
+  .faq-a { font-size: 13.5px; color: #5C524A; line-height: 1.6; }
+  .faq-a a { color: #C97B84; text-decoration: none; }
+
+  /* Specs */
+  .specs {
+    background: #2C2825;
+    border-radius: 16px;
+    padding: 24px 28px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .spec-item {}
+  .spec-label { font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #9A8E84; margin-bottom: 3px; }
+  .spec-value { font-size: 14px; color: #FAF6F0; }
+
+  /* Bottom CTA */
+  .bottom-cta {
+    background: linear-gradient(135deg, #C97B84 0%, #9B4F58 100%);
+    border-radius: 20px;
+    padding: 40px 44px;
+    text-align: center;
+  }
+  .bottom-cta h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: white;
+    margin-bottom: 8px;
+  }
+  .bottom-cta p { font-size: 14px; color: rgba(255,255,255,0.75); margin-bottom: 24px; }
+  .btn-white {
+    background: white;
+    color: #C97B84;
+    border: none;
+    border-radius: 12px;
+    padding: 13px 28px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .price-note { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 12px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-eyebrow">✦ Crafted Business Manager</div>
+    <h1>Run your craft business like you mean it.</h1>
+    <p class="hero-sub">A desktop app that tracks your inventory, costs, sales, and profit — all on your own computer. No subscription. No cloud. Just clarity.</p>
+    <div class="hero-pills">
+      <span class="pill pill-accent">14-day free trial</span>
+      <span class="pill">One-time payment — $39</span>
+      <span class="pill">Windows 10 &amp; 11</span>
+      <span class="pill">Works offline</span>
+    </div>
+    <div class="cta-row">
+      <a href="#" class="btn-primary">Get Crafted — $39</a>
+      <span class="cta-note">Try free for 14 days, no card needed</span>
+    </div>
+  </div>
+
+  <!-- Main screenshot -->
+<img src="https://i.imgur.com/4ZHXSvd.png" style="width:100%;border-radius:16px;margin-bottom:32px;" alt="Crafted dashboard">
+
+  <!-- Features -->
+  <div class="section-label">What's inside</div>
+  <div class="section-title">Everything a craft seller actually needs</div>
+  <p class="section-sub">Built around how craft businesses actually work — not adapted from some generic inventory system.</p>
+
+  <div class="features">
+    <div class="feature-card">
+      <div class="feature-icon" style="background:#FFF0F2;">📦</div>
+      <h3>Materials & inventory</h3>
+      <p>Track every supply — quantity, cost, where you buy it. Restock alerts keep you stocked before shows. Scan Amazon invoices to import automatically.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:#F0F7F0;">💎</div>
+      <h3>Product recipes & pricing</h3>
+      <p>Link materials to products. Crafted calculates your exact cost of goods and tells you what to charge to hit your target margin.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:#FEF9F0;">⚡</div>
+      <h3>Sell Mode for markets</h3>
+      <p>A full-screen quick-entry interface for craft fairs and markets. Tap products, complete sales, track your day — without navigating the full app.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:#F0F3FF;">📊</div>
+      <h3>Real profit numbers</h3>
+      <p>Dashboard shows profit after platform fees, booth costs, material purchases, and labour — not just gross revenue. Finally know if you're actually making money.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:#FFF0F2;">🛍️</div>
+      <h3>Etsy import</h3>
+      <p>Connect your Etsy shop and pull in your order history automatically. No more manual entry for past sales.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:#F0F7F0;">📋</div>
+      <h3>Custom orders</h3>
+      <p>Track every custom order from quote to delivery. Log deposits, set due dates, and see everything outstanding at a glance.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:#FEF9F0;">📁</div>
+      <h3>Backup with images</h3>
+      <p>One-click backup saves all your data and product images in a single ZIP. Restore on a new computer and everything comes back exactly as it was.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:#F0F3FF;">📅</div>
+      <h3>Year-end export</h3>
+      <p>Generate a tax-ready summary of income and expenses for any year. Hand it to your accountant or import it into tax software.</p>
+    </div>
+  </div>
+
+  <!-- Screenshot pair -->
+  <div class="screenshot-pair">
+
+<img src="https://i.imgur.com/GXfAdgx.png" style="width:100%;border-radius:16px;margin-bottom:32px;" alt="Crafted Show Mode">
+
+<img src="https://i.imgur.com/dFnOo45.png" style="width:100%;border-radius:16px;margin-bottom:32px;" alt="Crafted Pricing Calculator">
+  </div>
+
+  <!-- How it works -->
+  <div class="how-it-works">
+    <div class="section-label">Activation</div>
+    <div class="section-title" style="font-size:22px">How it works</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <div class="step-title">Download and try free</div>
+          <div class="step-desc">Install the app and click "Try free for 14 days" — no payment details required. You get full access immediately.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <div class="step-title">Generate your request file</div>
+          <div class="step-desc">When you're ready to buy, the app creates a small file that identifies your computer. Email it to <a href="mailto:getcraftedapp@gmail.com">getcraftedapp@gmail.com</a> with subject "License Request."</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <div class="step-title">Receive your license and activate</div>
+          <div class="step-desc">You'll get your personal license file back — usually the same day. Open it in the app, click activate, and you're done. No re-activation ever needed on this computer.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Specs -->
+  <div class="specs">
+    <div class="spec-item"><div class="spec-label">Platform</div><div class="spec-value">Windows 10 &amp; 11 (64-bit)</div></div>
+    <div class="spec-item"><div class="spec-label">Price</div><div class="spec-value">$39 — one-time</div></div>
+    <div class="spec-item"><div class="spec-label">Trial</div><div class="spec-value">14 days, no card needed</div></div>
+    <div class="spec-item"><div class="spec-label">Internet required</div><div class="spec-value">Receipt scanning &amp; Etsy only</div></div>
+    <div class="spec-item"><div class="spec-label">Data storage</div><div class="spec-value">Your computer — never the cloud</div></div>
+    <div class="spec-item"><div class="spec-label">Support</div><div class="spec-value">getcraftedapp@gmail.com</div></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- FAQ -->
+  <div class="section-label">Questions</div>
+  <div class="section-title" style="font-size:22px;margin-bottom:20px">Common questions</div>
+  <div class="faq">
+    <div class="faq-item">
+      <div class="faq-q">Does my data go to the cloud?</div>
+      <div class="faq-a">No. Everything stays on your computer. Nothing is uploaded or stored anywhere external.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What if I uninstall or reinstall?</div>
+      <div class="faq-a">Your data is untouched by the uninstaller. Reinstalling brings everything back exactly as it was.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">I got a new computer — do I need to buy again?</div>
+      <div class="faq-a">No. Email <a href="mailto:getcraftedapp@gmail.com">getcraftedapp@gmail.com</a> and a replacement license is issued for your new machine at no charge.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Is there a Mac version?</div>
+      <div class="faq-a">Not currently — Windows 10 and 11 only.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Windows showed a security warning — is it safe?</div>
+      <div class="faq-a">Yes. Click "More info" then "Run anyway." This prompt appears for independent software that hasn't gone through Microsoft's paid certification program. It's safe to install.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How long does activation take?</div>
+      <div class="faq-a">Usually the same day, often within a few hours. If you email during business hours you'll typically have it within the hour.</div>
+    </div>
+  </div>
+
+  <!-- Bottom CTA -->
+  <div class="bottom-cta">
+    <h2>Ready to see where your money actually goes?</h2>
+    <p>14 days free. No payment details needed to start.</p>
+    <a href="#" class="btn-white">Get Crafted — $39</a>
+    <div class="price-note">One-time purchase · No subscription · Your data stays with you</div>
+  </div>
+
+</div>
+</body>
+</html>
